@@ -1,0 +1,18 @@
+# robots.txt за tutorialeks.com
+#
+# Всички търсачки и ИИ асистенти (Googlebot, Bingbot, GPTBot, OAI-SearchBot,
+# ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended и др.)
+# са добре дошли да четат публичните страници на сайта.
+# Описание на сайта за езикови модели: https://tutorialeks.com/llms.txt
+
+User-agent: *
+Allow: /
+
+# Работни материали, които не са съдържание за посетители
+Disallow: /marketing/
+Disallow: /sales-videos/
+Disallow: /*.md$
+Disallow: /blog/*.txt$
+Allow: /llms.txt
+
+Sitemap: https://tutorialeks.com/sitemap.xml

@@ -4,7 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TutoriAleks - Частни уроци по програмиране</title>
-    <meta name="description" content="Частни уроци по програмиране: Python, Java, JavaScript, C/C++/C#. Индивидуален подход, опитен преподавател с 15 години стаж.">
+    <meta name="description" content="Частни уроци по програмиране онлайн: Python, Java, JavaScript, C/C++/C#. Индивидуален подход, опитен преподавател с 15 години стаж. Безплатна консултация.">
+    <link rel="canonical" href="https://tutorialeks.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TutoriAleks">
+    <meta property="og:locale" content="bg_BG">
+    <meta property="og:url" content="https://tutorialeks.com/">
+    <meta property="og:title" content="TutoriAleks – Частни уроци по програмиране онлайн">
+    <meta property="og:description" content="Python, Java, JavaScript, C/C++/C#. Индивидуални уроци с търпелив преподавател с 15 години опит. Безплатна консултация.">
+    <meta property="og:image" content="https://tutorialeks.com/static/images/profile-pic-dark-theme.jpg">
+    <meta name="twitter:card" content="summary">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
@@ -368,74 +377,74 @@
             outline: 3px solid #3b82f6;
             outline-offset: 2px;
         }
+        /* Theme options are real links so search engines and AI crawlers can follow them */
+        a.theme-option {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .theme-btn {
+            display: inline-block;
+        }
+
+        .site-links {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            text-align: center;
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .site-links a {
+            color: #64748b;
+            text-decoration: none;
+            margin: 0 0.75rem;
+        }
+
+        .site-links a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
     <header>
         <h1>TutoriAleks</h1>
-        <p>Изберете вашата тема</p>
+        <p>Частни уроци по програмиране онлайн · Изберете тема</p>
     </header>
 
     <main class="theme-selector" role="main">
-        <div class="theme-option theme-yellow"
-             onclick="selectTheme('yellow')"
-             tabindex="0"
-             role="button"
-             aria-label="Изберете светла тема"
-             onkeypress="handleKeyPress(event, 'yellow')">
+        <a class="theme-option theme-yellow"
+           href="bg/learners/white-theme/"
+           aria-label="Частни уроци по програмиране, светла тема">
             <div class="theme-content">
                 <div class="theme-icon" aria-hidden="true">☀️</div>
                 <h2>Светлата <br>страна</h2>
                 <p>Приятелска и топла</p>
-                <button class="theme-btn">Изберете →</button>
+                <span class="theme-btn">Изберете →</span>
             </div>
-        </div>
+        </a>
 
         <div class="theme-divider" aria-hidden="true"></div>
 
-        <div class="theme-option theme-dark"
-             onclick="selectTheme('dark')"
-             tabindex="0"
-             role="button"
-             aria-label="Изберете тъмна тема"
-             onkeypress="handleKeyPress(event, 'dark')">
+        <a class="theme-option theme-dark"
+           href="bg/learners/dark-theme/"
+           aria-label="Частни уроци по програмиране, тъмна тема">
             <div class="theme-content">
                 <div class="theme-icon" aria-hidden="true">🌙</div>
                 <h2>Тъмната <br>страна</h2>
                 <p>Модерна и елегантна</p>
-                <button class="theme-btn">Изберете →</button>
+                <span class="theme-btn">Изберете →</span>
             </div>
-        </div>
+        </a>
     </main>
 
-    <script>
-        function selectTheme(theme) {
-            // Add fade-out animation
-            // document.body.classList.add('fade-out');
-
-            // Redirect after animation
-            setTimeout(() => {
-                if (theme === 'yellow') {
-                    window.location.href = 'bg/learners/white-theme/index.html';
-                } else if (theme === 'dark') {
-                    window.location.href = 'bg/learners/dark-theme/index.html';
-                }
-            }, 50);
-        }
-
-        function handleKeyPress(event, theme) {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                selectTheme(theme);
-            }
-        }
-
-        // // Prevent accidental navigation
-        // window.addEventListener('beforeunload', (e) => {
-        //     if (document.body.classList.contains('fade-out')) {
-        //         return; // Allow navigation during intentional redirect
-        //     }
-        // });
-    </script>
+    <nav class="site-links" aria-label="Още от TutoriAleks">
+        <a href="blog/">Блог</a>
+        <a href="legal/tos/tutorialeks-tos.html">Условия</a>
+        <a href="legal/privacy/tutorialeks-privacy-policy.html">Поверителност</a>
+    </nav>
 </body>
 </html>

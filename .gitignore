@@ -147,3 +147,10 @@ vite.config.ts.timestamp-*
 .directory
 exampleSites/*
 .exampleSites/*
+# Private marketing material: client data, recordings, transcripts.
+# The repo is public and GitHub Pages serves marketing/ on the live site.
+marketing/content-ideas-sources/
+*.ods
+marketing/11-video-scripts-dec-2026.md
+sales-videos/2026-restart.txt
+marketing/12-plan-2-weeks-to-session.md
