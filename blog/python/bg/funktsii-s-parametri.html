@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Функции с параметри в Python: обяснение с фитнес тренировка | TutoriAleks</title>
+    <meta name="description" content="Какво е функция с параметри в Python и защо се пише веднъж, а се ползва много пъти. Обяснение за начинаещи с def, параметри, аргументи и return.">
+    <link rel="canonical" href="https://tutorialeks.com/blog/python/bg/funktsii-s-parametri.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="TutoriAleks">
+    <meta property="og:locale" content="bg_BG">
+    <meta property="og:url" content="https://tutorialeks.com/blog/python/bg/funktsii-s-parametri.html">
+    <meta property="og:title" content="Функции с параметри в Python: обяснение с фитнес тренировка">
+    <meta property="og:description" content="Какво е функция с параметри в Python и защо се пише веднъж, а се ползва много пъти. Обяснение за начинаещи с def, параметри, аргументи и return.">
+    <meta property="og:image" content="https://tutorialeks.com/static/images/profile-pic-dark-theme.jpg">
+    <meta property="article:published_time" content="2026-12-31">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="../../../shared/css/blog.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Функции с параметри в Python: обяснение с фитнес тренировка",
+        "description": "Какво е функция с параметри в Python и защо се пише веднъж, а се ползва много пъти. Обяснение за начинаещи с def, параметри, аргументи и return.",
+        "inLanguage": "bg",
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "url": "https://tutorialeks.com/blog/python/bg/funktsii-s-parametri.html",
+        "mainEntityOfPage": "https://tutorialeks.com/blog/python/bg/funktsii-s-parametri.html",
+        "image": "https://tutorialeks.com/static/images/profile-pic-dark-theme.jpg",
+        "about": "Python",
+        "educationalLevel": "Beginner",
+        "author": {
+            "@type": "Person",
+            "name": "Александър Павлов",
+            "url": "https://tutorialeks.com/bg/learners/dark-theme/",
+            "sameAs": [
+                "https://www.linkedin.com/in/aleksandarpavlov/"
+            ]
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "TutoriAleks",
+            "url": "https://tutorialeks.com/"
+        }
+    }
+    </script>
+</head>
+<body>
+<nav class="blog-nav" aria-label="Навигация">
+    <a href="../../../bg/learners/dark-theme/">TutoriAleks</a> · <a href="../../">Блог</a> · <a href="../../#python">Python за начинаещи</a>
+</nav>
+<article>
+    <header>
+        <h1>Функции с параметри в Python: обяснение с фитнес тренировка</h1>
+        <p class="post-meta">Александър Павлов · <time datetime="2026-12-31">31 декември 2026</time></p>
+    </header>
+
+    <div class="tldr">
+        <strong>Накратко:</strong> Функцията е име за парче код, което пишеш <strong>веднъж</strong> и ползваш <strong>много пъти с различни данни</strong>. Параметрите са имената в скобите при <code>def</code>, а аргументите са конкретните стойности при извикването. <code>print</code> показва нещо на екрана, а <code>return</code> връща стойност, с която програмата може да продължи да смята.
+    </div>
+
+<p>Една моя курсистка обича фитнеса. Затова домашното ѝ за функции беше: направи си тренировка с функция. Когато задачата е за нещо, което обичаш, учиш много по-лесно.</p>
+
+<h2>Функцията</h2>
+<pre><code>def practice(exercise, sets, reps):
+    print(f&quot;{sets} серии по {reps} повторения: {exercise}&quot;)
+
+practice(&quot;клек&quot;, 4, 12)
+practice(&quot;лицеви опори&quot;, 3, 15)</code></pre>
+<p>Резултат:</p>
+<pre><code>4 серии по 12 повторения: клек
+3 серии по 15 повторения: лицеви опори</code></pre>
+
+<h2>Прочети я на глас</h2>
+<ul>
+<li><code>def practice(...)</code>: създавам функция с име <code>practice</code>. Още нищо не се изпълнява.</li>
+<li><code>exercise, sets, reps</code>: това са <strong>параметрите</strong>. Празни кутийки с имена.</li>
+<li><code>practice(&quot;клек&quot;, 4, 12)</code>: това е <strong>извикване</strong>. <code>&quot;клек&quot;</code>, <code>4</code> и <code>12</code> са <strong>аргументите</strong>. Влизат в кутийките по ред: <code>exercise</code> е „клек“, <code>sets</code> е 4, <code>reps</code> е 12.</li>
+</ul>
+<p>Една функция, различни стойности. Това е цялата идея: пишеш веднъж, ползваш много пъти.</p>
+
+<h2>print или return</h2>
+<p>Това е следващият въпрос на всяко контролно. <code>practice</code> само <strong>показва</strong> текст. Ако искаш да сметнеш колко повторения си направил общо, ти трябва <code>return</code>:</p>
+<pre><code>def total_reps(sets, reps):
+    return sets * reps
+
+day = total_reps(4, 12) + total_reps(3, 15)
+print(day)   # 93</code></pre>
+<p><code>return</code> връща стойност на мястото на извикването. Затова може да събереш две извиквания. Ако вместо <code>return</code> беше <code>print</code>, функцията щеше да върне <code>None</code> и събирането щеше да даде грешка.</p>
+<p>Правило: ако задачата казва „<strong>върнете</strong>“, пишеш <code>return</code>. Ако казва „<strong>изведете</strong>“ или „отпечатайте“, пишеш <code>print</code>.</p>
+
+<h2>Твоят ред</h2>
+<p>Направи функция за твоето хоби. Футбол: <code>goals(player, matches)</code>. Готвене: <code>recipe(dish, portions)</code>. Игри: <code>level_up(hero, xp)</code>. Нека едната да показва с <code>print</code>, а другата да смята с <code>return</code>.</p>
+
+    <section class="related">
+        <h2>Още кратки уроци по Python</h2>
+        <ul>
+            <li><a href="proverka-na-vhoda.html">Проверка на входа в Python: задачата, в която се губят точки на изпита</a></li>
+            <li><a href="tuple-vs-list.html">tuple или list в Python: задачата с гласните в името</a></li>
+            <li><a href="metod-na-gumenata-patitsa.html">Методът на гумената патица: как да откриеш какво не разбираш в кода си</a></li>
+        </ul>
+    </section>
+
+    <aside class="blog-cta">
+        <strong>Имаш контролно или изпит по Python?</strong>
+        Първата консултация е безплатна. Ще видим къде са пропуските и ще направим план.
+        <a href="../../../bg/learners/dark-theme/#final-cta">Запиши се тук →</a>
+        или ми пиши в <a href="https://www.instagram.com/tutorialeks/">Instagram</a>.
+    </aside>
+
+    <footer>
+        <p><em>
+            Александър Павлов, TutoriAleks<br>
+            15 години опит в обучението по програмиране, 5 години Java разработчик<br>
+            Sun Certified Java Developer (2008)
+        </em></p>
+    </footer>
+</article>
+</body>
+</html>

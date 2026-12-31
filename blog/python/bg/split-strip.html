@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>split() и strip() в Python: прочети един ред код на глас | TutoriAleks</title>
+    <meta name="description" content="Какво прави text.split(&quot;,&quot;)[2].strip()? Разбиваме реда на 4 действия: split реже текста на списък, [2] взима третото парче, strip маха интервалите.">
+    <link rel="canonical" href="https://tutorialeks.com/blog/python/bg/split-strip.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="TutoriAleks">
+    <meta property="og:locale" content="bg_BG">
+    <meta property="og:url" content="https://tutorialeks.com/blog/python/bg/split-strip.html">
+    <meta property="og:title" content="split() и strip() в Python: прочети един ред код на глас">
+    <meta property="og:description" content="Какво прави text.split(&quot;,&quot;)[2].strip()? Разбиваме реда на 4 действия: split реже текста на списък, [2] взима третото парче, strip маха интервалите.">
+    <meta property="og:image" content="https://tutorialeks.com/static/images/profile-pic-dark-theme.jpg">
+    <meta property="article:published_time" content="2026-12-31">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="../../../shared/css/blog.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "split() и strip() в Python: прочети един ред код на глас",
+        "description": "Какво прави text.split(\",\")[2].strip()? Разбиваме реда на 4 действия: split реже текста на списък, [2] взима третото парче, strip маха интервалите.",
+        "inLanguage": "bg",
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "url": "https://tutorialeks.com/blog/python/bg/split-strip.html",
+        "mainEntityOfPage": "https://tutorialeks.com/blog/python/bg/split-strip.html",
+        "image": "https://tutorialeks.com/static/images/profile-pic-dark-theme.jpg",
+        "about": "Python",
+        "educationalLevel": "Beginner",
+        "author": {
+            "@type": "Person",
+            "name": "Александър Павлов",
+            "url": "https://tutorialeks.com/bg/learners/dark-theme/",
+            "sameAs": [
+                "https://www.linkedin.com/in/aleksandarpavlov/"
+            ]
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "TutoriAleks",
+            "url": "https://tutorialeks.com/"
+        }
+    }
+    </script>
+</head>
+<body>
+<nav class="blog-nav" aria-label="Навигация">
+    <a href="../../../bg/learners/dark-theme/">TutoriAleks</a> · <a href="../../">Блог</a> · <a href="../../#python">Python за начинаещи</a>
+</nav>
+<article>
+    <header>
+        <h1>split() и strip() в Python: прочети един ред код на глас</h1>
+        <p class="post-meta">Александър Павлов · <time datetime="2026-12-31">31 декември 2026</time></p>
+    </header>
+
+    <div class="tldr">
+        <strong>Накратко:</strong> <code>text.split(&quot;,&quot;)</code> реже текста по запетаите и връща <strong>списък</strong>. <code>[2]</code> взима <strong>третия</strong> елемент, защото броим от нула. <code>.strip()</code> маха интервалите в началото и края. За <code>&quot;ябълки, круши, сливи&quot;</code> резултатът е <code>&quot;сливи&quot;</code>.
+    </div>
+
+<p>Можеш ли да прочетеш този ред на глас и да кажеш какво прави?</p>
+<pre><code>last_word = text.split(&quot;,&quot;)[2].strip()</code></pre>
+<p>Това е домашно, което дадох на курсистка първи курс. Не да го напише, а да го <strong>обясни</strong>. Ако можеш да кажеш на глас всяко действие, разбираш кода. Ако не можеш, просто си го запомнил.</p>
+
+<h2>Стъпка 1: текстът</h2>
+<pre><code>text = &quot;ябълки, круши, сливи&quot;</code></pre>
+
+<h2>Стъпка 2: split реже на парчета</h2>
+<pre><code>print(text.split(&quot;,&quot;))
+# [&#x27;ябълки&#x27;, &#x27; круши&#x27;, &#x27; сливи&#x27;]</code></pre>
+<p><code>split</code> търси запетаите, реже текста там и връща <strong>списък</strong>. Запетаите изчезват. Обърни внимание: <code>&#x27; круши&#x27;</code> и <code>&#x27; сливи&#x27;</code> започват с интервал. Интервалът след запетаята е част от следващото парче.</p>
+
+<h2>Стъпка 3: [2] взима третото парче</h2>
+<pre><code>print(text.split(&quot;,&quot;)[2])
+# &#x27; сливи&#x27;</code></pre>
+<p>Индексите започват от 0: <code>[0]</code> е първото, <code>[1]</code> второто, <code>[2]</code> третото. Интервалът отпред още е там.</p>
+
+<h2>Стъпка 4: strip маха интервалите</h2>
+<pre><code>print(text.split(&quot;,&quot;)[2].strip())
+# &#x27;сливи&#x27;</code></pre>
+<p><code>strip()</code> без аргумент маха интервали, табулации и нови редове <strong>в началото и в края</strong>. Не пипа интервалите в средата.</p>
+
+<h2>Капан: strip(",")</h2>
+<p>Често се пише <code>.strip(&quot;,&quot;)</code>. Това маха запетаи от краищата, но след <code>split(&quot;,&quot;)</code> в парчетата вече няма запетаи. Интервалът остава. Затова тук трябва <code>strip()</code> без аргумент.</p>
+
+<h2>Как да изчистиш всички парчета наведнъж</h2>
+<pre><code>fruits = []
+for part in text.split(&quot;,&quot;):
+    fruits.append(part.strip())
+print(fruits)   # [&#x27;ябълки&#x27;, &#x27;круши&#x27;, &#x27;сливи&#x27;]</code></pre>
+<p>По-кратко, когато вече си свикнал:</p>
+<pre><code>fruits = [part.strip() for part in text.split(&quot;,&quot;)]</code></pre>
+
+<h2>Упражнение</h2>
+<p>Прочети на глас: <code>&quot;  5;  4.5 ; 6 &quot;.split(&quot;;&quot;)[1].strip()</code>. Какво ще отпечата? Провери в IDLE. Същият подход, с точка и запетая, ползваме в задачата за <a href="sredno-pretegleno.html">средно претеглено</a>.</p>
+
+    <section class="related">
+        <h2>Още кратки уроци по Python</h2>
+        <ul>
+            <li><a href="sredno-pretegleno.html">Средно претеглено в Python: split, float и zip в 4 стъпки</a></li>
+            <li><a href="metod-na-gumenata-patitsa.html">Методът на гумената патица: как да откриеш какво не разбираш в кода си</a></li>
+            <li><a href="sort-vs-sorted.html">sort() или sorted() в Python: разликата и най-честата грешка</a></li>
+        </ul>
+    </section>
+
+    <aside class="blog-cta">
+        <strong>Имаш контролно или изпит по Python?</strong>
+        Първата консултация е безплатна. Ще видим къде са пропуските и ще направим план.
+        <a href="../../../bg/learners/dark-theme/#final-cta">Запиши се тук →</a>
+        или ми пиши в <a href="https://www.instagram.com/tutorialeks/">Instagram</a>.
+    </aside>
+
+    <footer>
+        <p><em>
+            Александър Павлов, TutoriAleks<br>
+            15 години опит в обучението по програмиране, 5 години Java разработчик<br>
+            Sun Certified Java Developer (2008)
+        </em></p>
+    </footer>
+</article>
+</body>
+</html>

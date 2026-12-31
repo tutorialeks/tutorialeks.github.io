@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Методът на гумената патица: как да откриеш какво не разбираш в кода си | TutoriAleks</title>
+    <meta name="description" content="Обясни кода си на глас, ред по ред, като на дете. Мястото, където казваш „и тук някак си става“, е точно пропускът. Как да ползваш метода преди контролно.">
+    <link rel="canonical" href="https://tutorialeks.com/blog/python/bg/metod-na-gumenata-patitsa.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="TutoriAleks">
+    <meta property="og:locale" content="bg_BG">
+    <meta property="og:url" content="https://tutorialeks.com/blog/python/bg/metod-na-gumenata-patitsa.html">
+    <meta property="og:title" content="Методът на гумената патица: как да откриеш какво не разбираш в кода си">
+    <meta property="og:description" content="Обясни кода си на глас, ред по ред, като на дете. Мястото, където казваш „и тук някак си става“, е точно пропускът. Как да ползваш метода преди контролно.">
+    <meta property="og:image" content="https://tutorialeks.com/static/images/profile-pic-dark-theme.jpg">
+    <meta property="article:published_time" content="2026-12-31">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="../../../shared/css/blog.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Методът на гумената патица: как да откриеш какво не разбираш в кода си",
+        "description": "Обясни кода си на глас, ред по ред, като на дете. Мястото, където казваш „и тук някак си става“, е точно пропускът. Как да ползваш метода преди контролно.",
+        "inLanguage": "bg",
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "url": "https://tutorialeks.com/blog/python/bg/metod-na-gumenata-patitsa.html",
+        "mainEntityOfPage": "https://tutorialeks.com/blog/python/bg/metod-na-gumenata-patitsa.html",
+        "image": "https://tutorialeks.com/static/images/profile-pic-dark-theme.jpg",
+        "about": "Python",
+        "educationalLevel": "Beginner",
+        "author": {
+            "@type": "Person",
+            "name": "Александър Павлов",
+            "url": "https://tutorialeks.com/bg/learners/dark-theme/",
+            "sameAs": [
+                "https://www.linkedin.com/in/aleksandarpavlov/"
+            ]
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "TutoriAleks",
+            "url": "https://tutorialeks.com/"
+        }
+    }
+    </script>
+</head>
+<body>
+<nav class="blog-nav" aria-label="Навигация">
+    <a href="../../../bg/learners/dark-theme/">TutoriAleks</a> · <a href="../../">Блог</a> · <a href="../../#python">Python за начинаещи</a>
+</nav>
+<article>
+    <header>
+        <h1>Методът на гумената патица: как да откриеш какво не разбираш в кода си</h1>
+        <p class="post-meta">Александър Павлов · <time datetime="2026-12-31">31 декември 2026</time></p>
+    </header>
+
+    <div class="tldr">
+        <strong>Накратко:</strong> Методът на гумената патица (rubber duck debugging) е да обясниш кода си <strong>на глас, ред по ред</strong>, на някого, който не разбира програмиране, дори на гумена патица. Когато чуеш себе си да казваш „и тук… някак си… става“, намерил си пропуска. Работи и за откриване на грешки, и за подготовка за контролно.
+    </div>
+
+<p>Най-силното домашно, което давам, не е задача. Да обясниш кода си на глас, като на дете.</p>
+<p>Звучи глупаво, знам. Но когато обясняваш на глас, мозъкът ти няма къде да се скрие. Веднага чуваш мястото, където казваш „и тук… някак си… става“. Това „някак си“ е точно дупката в знанията ти.</p>
+
+<h2>Откъде е името</h2>
+<p>Програмистите го наричат метода на гумената патица: държиш гумена патица на бюрото и ѝ обясняваш кода си ред по ред. Идеята е от книгата <em>The Pragmatic Programmer</em>. Патицата не отговаря. Не е нужно. Докато ѝ обясняваш, сам намираш грешката.</p>
+
+<h2>Как точно се прави</h2>
+<ol>
+<li>Вземи последната си задача, която „работи, но не знам защо“.</li>
+<li>Започни от първия ред. За всеки ред кажи на глас: <strong>какво има преди него</strong>, <strong>какво прави</strong> и <strong>какво има след него</strong>.</li>
+<li>Не прескачай „очевидните“ редове. Грешките обичат да се крият точно там.</li>
+<li>Когато кажеш „някак си“, „ами тук то просто…“ или замълчиш, спри. Запиши реда.</li>
+<li>Отвори IDLE и пробвай само този ред с <code>print</code>, докато можеш да го обясниш с цяло изречение.</li>
+</ol>
+
+<h2>Пример</h2>
+<pre><code>last_word = text.split(&quot;,&quot;)[2].strip()</code></pre>
+<p>„Взимам текста… реже го… и тук някак си взима последната дума.“ Ето го пропуска. Всъщност <code>[2]</code> взима <strong>третото</strong> парче, не последното. Ако думите са пет, ще вземе грешната. Цялото обяснение на този ред е в статията за <a href="split-strip.html">split и strip</a>.</p>
+
+<h2>Защо работи по-добре от препрочитане</h2>
+<p>Когато четеш кода наум, очите ти прескачат познатото и мозъкът попълва празнините. Когато говориш, трябва да кажеш всяка стъпка с думи. Ако думите липсват, липсва и разбирането.</p>
+<p>Затова моите курсисти го правят преди контролно: обясняват ми решението си, а аз само питам „и после?“. Това е и подходът на уроците ми: насочващи въпроси вместо готови отговори. Когато сам стигнеш до обяснението, то остава.</p>
+
+<h2>Пробвай довечера</h2>
+<p>Без публика? Запиши се с телефона, докато обясняваш. Ако намериш своето „някак си“ и не можеш да го разплетеш, пиши ми какво е. Ще го разплетем заедно.</p>
+
+    <section class="related">
+        <h2>Още кратки уроци по Python</h2>
+        <ul>
+            <li><a href="split-strip.html">split() и strip() в Python: прочети един ред код на глас</a></li>
+            <li><a href="funktsii-s-parametri.html">Функции с параметри в Python: обяснение с фитнес тренировка</a></li>
+            <li><a href="proverka-na-vhoda.html">Проверка на входа в Python: задачата, в която се губят точки на изпита</a></li>
+        </ul>
+    </section>
+
+    <aside class="blog-cta">
+        <strong>Имаш контролно или изпит по Python?</strong>
+        Първата консултация е безплатна. Ще видим къде са пропуските и ще направим план.
+        <a href="../../../bg/learners/dark-theme/#final-cta">Запиши се тук →</a>
+        или ми пиши в <a href="https://www.instagram.com/tutorialeks/">Instagram</a>.
+    </aside>
+
+    <footer>
+        <p><em>
+            Александър Павлов, TutoriAleks<br>
+            15 години опит в обучението по програмиране, 5 години Java разработчик<br>
+            Sun Certified Java Developer (2008)
+        </em></p>
+    </footer>
+</article>
+</body>
+</html>

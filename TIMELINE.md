@@ -14,13 +14,13 @@
     [v] Deploy на GitHub Pages
     [v] Custom domain setup
     [v] Блог секция (първи 3-5 статии)
-    [ ] SEO основи
+    [v] SEO основи
 
 Фаза 2: Напреднали (След 1 месец)
     [ ] Landing page bg/professionals
     [ ] SEO сериозно
-    [ ] sitemap и robot.txt (see deplyment.md 5.3)
-    [ ] SEO блог статии
+    [v] sitemap и robot.txt (see deplyment.md 5.3)
+    [v] SEO блог статии
     [ ] SEO Slug статии
     [ ] Допълнителни услуги страници
     [ ]  - Добави TOS за тях

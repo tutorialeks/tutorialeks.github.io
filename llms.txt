@@ -13,6 +13,7 @@
 - Човек иска да смени професията си към програмиране или анализ на данни и има нужда от структура и обратна връзка.
 - Родител търси търпелив преподавател по програмиране за детето си.
 - Начинаещ се е отказал след масов онлайн курс и има нужда от лични обяснения по своите задачи.
+- Начинаещ търси обяснение на български на основи на Python (IDLE, списъци, функции, pandas): вижте кратките уроци по-долу.
 - Някой иска да се научи да работи с ИИ инструменти за писане на код (Cursor, Claude, Codex) разумно и с разбиране.
 
 ## Цени (в евро)
@@ -42,7 +43,22 @@
 ## Основни страници
 
 - [Частни уроци по програмиране](https://tutorialeks.com/bg/learners/dark-theme/): услуги, подход, цени, отзиви и записване за безплатна консултация.
-- [Блог](https://tutorialeks.com/blog/): всички истории и статии.
+- [Блог](https://tutorialeks.com/blog/): уроци по Python, истории и статии.
+
+## Python за начинаещи: кратки уроци
+
+Кратки статии на български по теми от контролни и изпити по Python в първи курс. Написани по реални уроци с курсисти.
+
+- [Python IDLE: 4 настройки и 3 клавишни комбинации](https://tutorialeks.com/blog/python/bg/idle-nastroiki.html): номера на редовете, тема IDLE Dark, Completions Popup Wait, Open Edit Window; F5, Ctrl+Space, F1.
+- [Документацията на Python в IDLE](https://tutorialeks.com/blog/python/bg/dokumentatsiya-v-idle.html): как се отваря с F1 и как се търси в нея на изпит, на който е разрешена само тя.
+- [sort() или sorted() в Python](https://tutorialeks.com/blog/python/bg/sort-vs-sorted.html): sorted връща нов списък, sort подрежда на място и връща None; грешката a = a.sort().
+- [split() и strip() в Python](https://tutorialeks.com/blog/python/bg/split-strip.html): разбор на text.split(",")[2].strip() стъпка по стъпка.
+- [tuple или list в Python](https://tutorialeks.com/blog/python/bg/tuple-vs-list.html): броене на гласните в име като tuple и кога tuple е по-подходящ от list.
+- [Функции с параметри в Python](https://tutorialeks.com/blog/python/bg/funktsii-s-parametri.html): параметри, аргументи, print срещу return, с пример за фитнес тренировка.
+- [Проверка на входа в Python](https://tutorialeks.com/blog/python/bg/proverka-na-vhoda.html): валидиране на тип и позволени стойности, връщане на None, капанът isinstance(True, int).
+- [Средно претеглено в Python](https://tutorialeks.com/blog/python/bg/sredno-pretegleno.html): split, float, zip и sum в 4 стъпки, задача от контролно.
+- [Средна стойност и стандартно отклонение с pandas](https://tutorialeks.com/blog/python/bg/pandas-mean-std.html): read_csv, mean, std, describe; извадково (ddof=1) срещу генерално (ddof=0) отклонение.
+- [Методът на гумената патица](https://tutorialeks.com/blog/python/bg/metod-na-gumenata-patitsa.html): обясняване на кода на глас ред по ред, за да се открият пропуските в разбирането.
 
 ## Истории от студентските години на преподавателя
 
