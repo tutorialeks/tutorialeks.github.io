@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Документацията на Python в IDLE: как да я ползваш на изпит | TutoriAleks</title>
+    <meta name="description" content="Ако на изпита по Python е разрешена само официалната документация, научи се да търсиш в нея отсега. F1 в IDLE, къде са split и sorted и как да не се изгубиш.">
+    <link rel="canonical" href="https://tutorialeks.com/blog/python/bg/dokumentatsiya-v-idle.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="TutoriAleks">
+    <meta property="og:locale" content="bg_BG">
+    <meta property="og:url" content="https://tutorialeks.com/blog/python/bg/dokumentatsiya-v-idle.html">
+    <meta property="og:title" content="Документацията на Python в IDLE: как да я ползваш на изпит">
+    <meta property="og:description" content="Ако на изпита по Python е разрешена само официалната документация, научи се да търсиш в нея отсега. F1 в IDLE, къде са split и sorted и как да не се изгубиш.">
+    <meta property="og:image" content="https://tutorialeks.com/static/images/profile-pic-dark-theme.jpg">
+    <meta property="article:published_time" content="2026-12-31">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="../../../shared/css/blog.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Документацията на Python в IDLE: как да я ползваш на изпит",
+        "description": "Ако на изпита по Python е разрешена само официалната документация, научи се да търсиш в нея отсега. F1 в IDLE, къде са split и sorted и как да не се изгубиш.",
+        "inLanguage": "bg",
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "url": "https://tutorialeks.com/blog/python/bg/dokumentatsiya-v-idle.html",
+        "mainEntityOfPage": "https://tutorialeks.com/blog/python/bg/dokumentatsiya-v-idle.html",
+        "image": "https://tutorialeks.com/static/images/profile-pic-dark-theme.jpg",
+        "about": "Python",
+        "educationalLevel": "Beginner",
+        "author": {
+            "@type": "Person",
+            "name": "Александър Павлов",
+            "url": "https://tutorialeks.com/bg/learners/dark-theme/",
+            "sameAs": [
+                "https://www.linkedin.com/in/aleksandarpavlov/"
+            ]
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "TutoriAleks",
+            "url": "https://tutorialeks.com/"
+        }
+    }
+    </script>
+</head>
+<body>
+<nav class="blog-nav" aria-label="Навигация">
+    <a href="../../../bg/learners/dark-theme/">TutoriAleks</a> · <a href="../../">Блог</a> · <a href="../../#python">Python за начинаещи</a>
+</nav>
+<article>
+    <header>
+        <h1>Документацията на Python в IDLE: как да я ползваш на изпит</h1>
+        <p class="post-meta">Александър Павлов · <time datetime="2026-12-31">31 декември 2026</time></p>
+    </header>
+
+    <div class="tldr">
+        <strong>Накратко:</strong> Още в началото на семестъра питай преподавателя си <strong>какво може да ползвате на изпита</strong>. Ако отговорът е „официалната документация на Python“, тя се отваря с <strong>F1</strong> в IDLE. Упражнявай се да търсиш в нея от първата седмица. Най-нужните страници за начинаещ са <em>Built-in Functions</em> и <em>Built-in Types</em> (методите на текст и списъци).
+    </div>
+
+<p>Има един въпрос, който трябва да зададеш на преподавателя си още тази седмица: <strong>„Какво може да ползваме на изпита?“</strong></p>
+<p>При една моя курсистка първи курс отговорът беше: официалната документация на Python. Това промени цялата подготовка. Ако я отвориш за първи път на изпита, ще се изгубиш в нея. Ако си я ползвал целия семестър, тя е като бележки, които не е нужно да пишеш.</p>
+
+<h2>Как се отваря</h2>
+<p>В IDLE: <strong>F1</strong> или менюто <strong>Help → Python Docs</strong>. Ако документацията е инсталирана заедно с Python, се отваря копието на компютъра. Иначе IDLE отваря docs.python.org в браузъра. Провери предварително как е на компютрите в залата.</p>
+<p>Документацията е на английски. Не е нужно да я четеш цялата. Трябва да знаеш къде са няколко страници.</p>
+
+<h2>Трите страници, които ще ползваш най-често</h2>
+<ul>
+<li><strong>Library Reference → Built-in Functions.</strong> Всички вградени функции по азбучен ред: <code>len</code>, <code>sorted</code>, <code>zip</code>, <code>input</code>, <code>isinstance</code>.</li>
+<li><strong>Library Reference → Built-in Types → Text Sequence Type (str).</strong> Методите на текста: <code>split</code>, <code>strip</code>, <code>replace</code>, <code>upper</code>, <code>count</code>.</li>
+<li><strong>Library Reference → Built-in Types → Sequence Types (list, tuple).</strong> Методите на списъка: <code>append</code>, <code>sort</code>, <code>index</code>.</li>
+</ul>
+<p>Във всяка страница търсиш с <strong>Ctrl+F</strong>. Ако търсиш <code>str.split</code> с точката, намираш точно описанието, а не всяко споменаване.</p>
+
+<h2>Как да четеш едно описание</h2>
+<p>Пример: описанието на <code>sorted</code> започва така:</p>
+<pre><code>sorted(iterable, /, *, key=None, reverse=False)</code></pre>
+<p>Това е цялата информация, от която имаш нужда:</p>
+<ul>
+<li><code>iterable</code> е задължителният аргумент: списък, текст, всичко, по което може да се обхожда.</li>
+<li><code>key=None</code> и <code>reverse=False</code> са незадължителни, със стойности по подразбиране. <code>sorted(a, reverse=True)</code> подрежда от голямото към малкото.</li>
+<li>Текстът под реда казва какво <strong>връща</strong> функцията: нов подреден списък. Точно това е разликата със <code>sort</code>, за която има <a href="sort-vs-sorted.html">отделна статия</a>.</li>
+</ul>
+
+<h2>Упражнение за тази седмица</h2>
+<p>За всяка задача от домашното намери в документацията поне една функция, която ползваш. Не я научавай наизуст. Целта е да знаеш къде да я намериш, без паника, когато часовникът тече.</p>
+<p>И ако имаш право на документацията, а не си я отварял досега, започни от <a href="idle-nastroiki.html">настройките на IDLE</a>. Ще ти трябват пет минути.</p>
+
+    <section class="related">
+        <h2>Още кратки уроци по Python</h2>
+        <ul>
+            <li><a href="idle-nastroiki.html">Python IDLE: 4 настройки и 3 клавишни комбинации, преди да почнеш</a></li>
+            <li><a href="sort-vs-sorted.html">sort() или sorted() в Python: разликата и най-честата грешка</a></li>
+            <li><a href="proverka-na-vhoda.html">Проверка на входа в Python: задачата, в която се губят точки на изпита</a></li>
+        </ul>
+    </section>
+
+    <aside class="blog-cta">
+        <strong>Имаш контролно или изпит по Python?</strong>
+        Първата консултация е безплатна. Ще видим къде са пропуските и ще направим план.
+        <a href="../../../bg/learners/dark-theme/#final-cta">Запиши се тук →</a>
+        или ми пиши в <a href="https://www.instagram.com/tutorialeks/">Instagram</a>.
+    </aside>
+
+    <footer>
+        <p><em>
+            Александър Павлов, TutoriAleks<br>
+            15 години опит в обучението по програмиране, 5 години Java разработчик<br>
+            Sun Certified Java Developer (2008)
+        </em></p>
+    </footer>
+</article>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Средно претеглено в Python: split, float и zip в 4 стъпки | TutoriAleks</title>
+    <meta name="description" content="Задача от истинско контролно: средно претеглена стойност от два реда числа, разделени с точка и запетая. Разбиване на 4 стъпки със split, float, zip и sum.">
+    <link rel="canonical" href="https://tutorialeks.com/blog/python/bg/sredno-pretegleno.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="TutoriAleks">
+    <meta property="og:locale" content="bg_BG">
+    <meta property="og:url" content="https://tutorialeks.com/blog/python/bg/sredno-pretegleno.html">
+    <meta property="og:title" content="Средно претеглено в Python: split, float и zip в 4 стъпки">
+    <meta property="og:description" content="Задача от истинско контролно: средно претеглена стойност от два реда числа, разделени с точка и запетая. Разбиване на 4 стъпки със split, float, zip и sum.">
+    <meta property="og:image" content="https://tutorialeks.com/static/images/profile-pic-dark-theme.jpg">
+    <meta property="article:published_time" content="2026-12-31">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="../../../shared/css/blog.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Средно претеглено в Python: split, float и zip в 4 стъпки",
+        "description": "Задача от истинско контролно: средно претеглена стойност от два реда числа, разделени с точка и запетая. Разбиване на 4 стъпки със split, float, zip и sum.",
+        "inLanguage": "bg",
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "url": "https://tutorialeks.com/blog/python/bg/sredno-pretegleno.html",
+        "mainEntityOfPage": "https://tutorialeks.com/blog/python/bg/sredno-pretegleno.html",
+        "image": "https://tutorialeks.com/static/images/profile-pic-dark-theme.jpg",
+        "about": "Python",
+        "educationalLevel": "Beginner",
+        "author": {
+            "@type": "Person",
+            "name": "Александър Павлов",
+            "url": "https://tutorialeks.com/bg/learners/dark-theme/",
+            "sameAs": [
+                "https://www.linkedin.com/in/aleksandarpavlov/"
+            ]
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "TutoriAleks",
+            "url": "https://tutorialeks.com/"
+        }
+    }
+    </script>
+</head>
+<body>
+<nav class="blog-nav" aria-label="Навигация">
+    <a href="../../../bg/learners/dark-theme/">TutoriAleks</a> · <a href="../../">Блог</a> · <a href="../../#python">Python за начинаещи</a>
+</nav>
+<article>
+    <header>
+        <h1>Средно претеглено в Python: split, float и zip в 4 стъпки</h1>
+        <p class="post-meta">Александър Павлов · <time datetime="2026-12-31">31 декември 2026</time></p>
+    </header>
+
+    <div class="tldr">
+        <strong>Накратко:</strong> Разбий задачата на стъпки, преди да пишеш код: 1) <code>split(&quot;;&quot;)</code> реже текста на парчета, 2) <code>float()</code> превръща всяко парче в число, 3) <code>zip</code> слепва всяко число с неговото тегло, 4) сумата от произведенията делено на сумата от теглата. За оценки 5.50, 4, 6 с тегла 2, 1, 3 резултатът е 5.5.
+    </div>
+
+<p>Задача от истинско контролно: дадени са два реда текст. На първия са числата, на втория са теглата им, разделени с точка и запетая. Изведи средно претеглената стойност.</p>
+<pre><code>grades = &quot;5.50;4;6&quot;
+weights = &quot;2;1;3&quot;</code></pre>
+<p>Тайната не е да знаеш <code>zip</code>. Тайната е първо да разбиеш задачата на стъпки и чак после да пишеш код.</p>
+
+<h2>Стъпка 1: split по точка и запетая</h2>
+<pre><code>print(grades.split(&quot;;&quot;))   # [&#x27;5.50&#x27;, &#x27;4&#x27;, &#x27;6&#x27;]</code></pre>
+<p>Получаваш списък, но от <strong>текстове</strong>. С тях още не може да се смята.</p>
+
+<h2>Стъпка 2: всяко парче на float</h2>
+<pre><code>values = []
+for part in grades.split(&quot;;&quot;):
+    values.append(float(part))
+
+w = []
+for part in weights.split(&quot;;&quot;):
+    w.append(float(part))
+
+print(values)   # [5.5, 4.0, 6.0]
+print(w)        # [2.0, 1.0, 3.0]</code></pre>
+<p><code>float</code>, а не <code>int</code>, защото <code>&quot;5.50&quot;</code> има десетична точка. <code>int(&quot;5.50&quot;)</code> дава грешка.</p>
+
+<h2>Стъпка 3: zip слепва на двойки</h2>
+<pre><code>print(list(zip(values, w)))
+# [(5.5, 2.0), (4.0, 1.0), (6.0, 3.0)]</code></pre>
+<p><code>zip</code> взима първото от двата списъка, после второто, и т.н. Всяко число застава до своето тегло.</p>
+
+<h2>Стъпка 4: сума от произведенията делено на сума от теглата</h2>
+<pre><code>total = 0
+for value, weight in zip(values, w):
+    total += value * weight
+
+print(total / sum(w))   # 5.5</code></pre>
+<p>Проверка на ръка: 5.5 × 2 + 4 × 1 + 6 × 3 = 11 + 4 + 18 = 33. Теглата са 2 + 1 + 3 = 6. 33 / 6 = 5.5.</p>
+
+<h2>Какво още ще провери изпитът</h2>
+<ul>
+<li><strong>Интервали:</strong> <code>&quot;5.50; 4; 6&quot;</code>. <code>float</code> приема интервали около числото, така че <code>float(&quot; 4&quot;)</code> работи. Но е добре да знаеш <code>strip</code>, виж <a href="split-strip.html">split и strip</a>.</li>
+<li><strong>Различен брой</strong> числа и тегла. <code>zip</code> тихо спира при по-краткия списък. Провери <code>len(values) == len(w)</code>.</li>
+<li><strong>Сума на теглата нула:</strong> деление на нула. Какво да върне функцията тогава? Виж <a href="proverka-na-vhoda.html">проверка на входа</a>.</li>
+</ul>
+
+<h2>Кратката версия</h2>
+<pre><code>values = [float(x) for x in grades.split(&quot;;&quot;)]
+w = [float(x) for x in weights.split(&quot;;&quot;)]
+print(sum(v * k for v, k in zip(values, w)) / sum(w))</code></pre>
+<p>Пиши кратката, когато можеш да обясниш дългата на глас.</p>
+
+    <section class="related">
+        <h2>Още кратки уроци по Python</h2>
+        <ul>
+            <li><a href="split-strip.html">split() и strip() в Python: прочети един ред код на глас</a></li>
+            <li><a href="proverka-na-vhoda.html">Проверка на входа в Python: задачата, в която се губят точки на изпита</a></li>
+            <li><a href="pandas-mean-std.html">Средна стойност и стандартно отклонение с pandas в 3 реда</a></li>
+        </ul>
+    </section>
+
+    <aside class="blog-cta">
+        <strong>Имаш контролно или изпит по Python?</strong>
+        Първата консултация е безплатна. Ще видим къде са пропуските и ще направим план.
+        <a href="../../../bg/learners/dark-theme/#final-cta">Запиши се тук →</a>
+        или ми пиши в <a href="https://www.instagram.com/tutorialeks/">Instagram</a>.
+    </aside>
+
+    <footer>
+        <p><em>
+            Александър Павлов, TutoriAleks<br>
+            15 години опит в обучението по програмиране, 5 години Java разработчик<br>
+            Sun Certified Java Developer (2008)
+        </em></p>
+    </footer>
+</article>
+</body>
+</html>

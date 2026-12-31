@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Проверка на входа в Python: задачата, в която се губят точки на изпита | TutoriAleks</title>
+    <meta name="description" content="Как да провериш входа на функция в Python: тип, позволени стойности, връщане на None. Пример numberType от подготовка за изпит и капанът с True.">
+    <link rel="canonical" href="https://tutorialeks.com/blog/python/bg/proverka-na-vhoda.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="TutoriAleks">
+    <meta property="og:locale" content="bg_BG">
+    <meta property="og:url" content="https://tutorialeks.com/blog/python/bg/proverka-na-vhoda.html">
+    <meta property="og:title" content="Проверка на входа в Python: задачата, в която се губят точки на изпита">
+    <meta property="og:description" content="Как да провериш входа на функция в Python: тип, позволени стойности, връщане на None. Пример numberType от подготовка за изпит и капанът с True.">
+    <meta property="og:image" content="https://tutorialeks.com/static/images/profile-pic-dark-theme.jpg">
+    <meta property="article:published_time" content="2026-12-31">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="../../../shared/css/blog.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Проверка на входа в Python: задачата, в която се губят точки на изпита",
+        "description": "Как да провериш входа на функция в Python: тип, позволени стойности, връщане на None. Пример numberType от подготовка за изпит и капанът с True.",
+        "inLanguage": "bg",
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "url": "https://tutorialeks.com/blog/python/bg/proverka-na-vhoda.html",
+        "mainEntityOfPage": "https://tutorialeks.com/blog/python/bg/proverka-na-vhoda.html",
+        "image": "https://tutorialeks.com/static/images/profile-pic-dark-theme.jpg",
+        "about": "Python",
+        "educationalLevel": "Beginner",
+        "author": {
+            "@type": "Person",
+            "name": "Александър Павлов",
+            "url": "https://tutorialeks.com/bg/learners/dark-theme/",
+            "sameAs": [
+                "https://www.linkedin.com/in/aleksandarpavlov/"
+            ]
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "TutoriAleks",
+            "url": "https://tutorialeks.com/"
+        }
+    }
+    </script>
+</head>
+<body>
+<nav class="blog-nav" aria-label="Навигация">
+    <a href="../../../bg/learners/dark-theme/">TutoriAleks</a> · <a href="../../">Блог</a> · <a href="../../#python">Python за начинаещи</a>
+</nav>
+<article>
+    <header>
+        <h1>Проверка на входа в Python: задачата, в която се губят точки на изпита</h1>
+        <p class="post-meta">Александър Павлов · <time datetime="2026-12-31">31 декември 2026</time></p>
+    </header>
+
+    <div class="tldr">
+        <strong>Накратко:</strong> Първо провери <strong>входа</strong>, после пиши логиката. Провери типа (<code>type(n) is int</code> или <code>isinstance</code>) и дали стойността е от позволените (<code>category in (...)</code>). При грешен вход върни това, което казва условието, обикновено <code>None</code>. Тестовете на изпита почти винаги подават и грешен вход.
+    </div>
+
+<p>В много изпити по програмиране има задача, в която трябва да провериш входа. Логиката се пише за две минути. Точките се губят на проверките.</p>
+
+<h2>Задачата</h2>
+<p>Пример от подготовката на моя курсистка: функция <code>numberType(number, category)</code>.</p>
+<ul>
+<li><code>category</code> е „четно“, „нечетно“ или „положително“.</li>
+<li>Ако <code>number</code> не е цяло число или категорията я няма в списъка, функцията връща <code>None</code>.</li>
+<li>Иначе връща <code>True</code> или <code>False</code>: числото от тази категория ли е.</li>
+</ul>
+
+<h2>Решение: първо пазачът, после логиката</h2>
+<pre><code>def numberType(number, category):
+    # Пазачът на входа
+    if type(number) is not int:
+        return None
+    if category not in (&quot;четно&quot;, &quot;нечетно&quot;, &quot;положително&quot;):
+        return None
+
+    # Логиката
+    if category == &quot;четно&quot;:
+        return number % 2 == 0
+    if category == &quot;нечетно&quot;:
+        return number % 2 != 0
+    return number &gt; 0</code></pre>
+<p>Всяка проверка, която не минава, излиза веднага с <code>return None</code>. Така логиката отдолу работи само с правилни данни и не се налага да я влагаш в <code>if</code> в <code>if</code>.</p>
+
+<h2>Тествай и грешния вход</h2>
+<pre><code>print(numberType(4, &quot;четно&quot;))         # True
+print(numberType(-3, &quot;нечетно&quot;))      # True
+print(numberType(0, &quot;положително&quot;))   # False
+print(numberType(&quot;пет&quot;, &quot;четно&quot;))     # None
+print(numberType(4.0, &quot;четно&quot;))       # None
+print(numberType(5, &quot;просто&quot;))        # None</code></pre>
+<p>Изпитът проверява точно последните три реда. Ако си тествал само с хубави числа, няма как да знаеш, че функцията ти гърми при <code>&quot;пет&quot;</code>.</p>
+<p>Нулата е интересен случай: тя е четна, но не е положителна. Добре е да я пробваш винаги.</p>
+
+<h2>Капанът с True</h2>
+<p>В Python <code>True</code> и <code>False</code> са частен случай на цяло число. <code>isinstance(True, int)</code> връща <code>True</code>. Ако проверяваш с <code>isinstance(number, int)</code>, тогава <code>numberType(True, &quot;нечетно&quot;)</code> ще върне <code>True</code>, защото <code>True</code> е 1.</p>
+<p><code>type(number) is not int</code> отхвърля и <code>True</code>, и <code>4.0</code>. Ако условието разрешава подкласове или искаш по-гъвкава проверка, ползвай:</p>
+<pre><code>if not isinstance(number, int) or isinstance(number, bool):</code></pre>
+<p>Кое се очаква, зависи от условието и от преподавателя. Питай. Това е от въпросите, които е добре да зададеш преди изпита, не по време на него.</p>
+
+<h2>Списък за проверка преди всяка такава задача</h2>
+<ul>
+<li>Какъв тип очаквам? Какво правя, ако дойде друг?</li>
+<li>Има ли ограничен списък с позволени стойности?</li>
+<li>Какво се връща при грешка: <code>None</code>, <code>False</code>, съобщение?</li>
+<li>Пробвал ли съм нула, отрицателно число, празен текст?</li>
+</ul>
+
+    <section class="related">
+        <h2>Още кратки уроци по Python</h2>
+        <ul>
+            <li><a href="funktsii-s-parametri.html">Функции с параметри в Python: обяснение с фитнес тренировка</a></li>
+            <li><a href="sredno-pretegleno.html">Средно претеглено в Python: split, float и zip в 4 стъпки</a></li>
+            <li><a href="dokumentatsiya-v-idle.html">Документацията на Python в IDLE: как да я ползваш на изпит</a></li>
+        </ul>
+    </section>
+
+    <aside class="blog-cta">
+        <strong>Имаш контролно или изпит по Python?</strong>
+        Първата консултация е безплатна. Ще видим къде са пропуските и ще направим план.
+        <a href="../../../bg/learners/dark-theme/#final-cta">Запиши се тук →</a>
+        или ми пиши в <a href="https://www.instagram.com/tutorialeks/">Instagram</a>.
+    </aside>
+
+    <footer>
+        <p><em>
+            Александър Павлов, TutoriAleks<br>
+            15 години опит в обучението по програмиране, 5 години Java разработчик<br>
+            Sun Certified Java Developer (2008)
+        </em></p>
+    </footer>
+</article>
+</body>
+</html>

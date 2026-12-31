@@ -90,3 +90,29 @@ body > footer {
     background: #f1f5f9;
     border-radius: 8px;
 }
+
+/* Article helpers */
+.post-meta {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-top: 0;
+}
+
+/* Answer-first summary: readers and AI assistants quote this block. */
+.tldr {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid #2563eb;
+    background: #eff6ff;
+    border-radius: 0 8px 8px 0;
+}
+
+p code, li code, .tldr code {
+    padding: 0.1em 0.3em;
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.related ul {
+    padding-left: 1.25rem;
+}
